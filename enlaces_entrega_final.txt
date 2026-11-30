@@ -1,0 +1,27 @@
+====================================================================
+PROYECTO FINAL FULL STACK: Medisys v4.0
+Angular + React/Next.js + Node.js/Express + MongoDB Atlas + JWT
+Estudiante: Jose Fernando Frias Diaz (@fernandofriasdiaz0-droid)
+====================================================================
+
+1. Código Fuente (Repositorio GitHub):
+   https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack
+
+2. Frontend 1 — Panel Administrativo (Angular desplegado en Vercel):
+   https://medisys-admin-angular.vercel.app
+   - Usuario Admin de prueba: admin@medisys.com
+   - Contraseña: Admin123!
+
+3. Frontend 2 — Plataforma de Clientes (React + Next.js desplegado en Vercel):
+   https://medisys-clientes-nextjs.vercel.app
+   - Usuario Cliente de prueba: cliente@medisys.com
+   - Contraseña: Cliente123!
+
+4. Backend — Servicio API REST (Node.js + Express desplegado en Render):
+   https://proyecto-pa4-fullstack.onrender.com
+   - Health Check: https://proyecto-pa4-fullstack.onrender.com/api/health
+   - Catálogo Público: https://proyecto-pa4-fullstack.onrender.com/api/servicios
+
+5. Base de Datos en la Nube:
+   MongoDB Atlas (Cluster0 - AWS sa-east-1, Base de datos: medisys_final)
+   Colecciones persistentes relacionadas: usuarios, servicios, citas

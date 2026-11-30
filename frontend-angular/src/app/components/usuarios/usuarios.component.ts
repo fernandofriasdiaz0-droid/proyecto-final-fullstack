@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { Usuario } from '../../models/medisys.model';
@@ -74,6 +74,7 @@ import { Usuario } from '../../models/medisys.model';
 })
 export class UsuariosComponent implements OnInit {
   private readonly auth = inject(AuthService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   usuarios: Usuario[] = [];
   mensaje = '';
@@ -85,8 +86,14 @@ export class UsuariosComponent implements OnInit {
 
   cargar(): void {
     this.auth.listarUsuarios().subscribe({
-      next: (res) => (this.usuarios = res.data),
-      error: (err) => (this.error = err?.error?.message || 'Error al cargar usuarios.'),
+      next: (res) => {
+        this.usuarios = res.data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.error = err?.error?.message || 'Error al cargar usuarios.';
+        this.cdr.markForCheck();
+      },
     });
   }
 

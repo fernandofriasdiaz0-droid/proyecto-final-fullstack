@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AdminApiService } from '../../services/admin-api.service';
@@ -187,6 +187,7 @@ import { Cita, DashboardResumen, Servicio } from '../../models/medisys.model';
 })
 export class DashboardComponent implements OnInit {
   private readonly api = inject(AdminApiService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   resumen: DashboardResumen | null = null;
   loading = true;
@@ -203,10 +204,12 @@ export class DashboardComponent implements OnInit {
       next: (res) => {
         this.resumen = res.data;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         this.error = err?.error?.message || 'Error al cargar el dashboard.';
         this.loading = false;
+        this.cdr.markForCheck();
       },
     });
   }

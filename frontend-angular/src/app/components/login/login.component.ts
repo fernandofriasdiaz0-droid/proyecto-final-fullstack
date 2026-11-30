@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -103,6 +103,7 @@ export class LoginComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   loading = false;
   errorMsg = '';
@@ -131,13 +132,16 @@ export class LoginComponent {
         if (res.data.usuario.rol !== 'admin') {
           this.auth.logout();
           this.errorMsg = 'Esta cuenta es de Cliente. Usa el Portal de Clientes en Next.js o ingresa con una cuenta Admin.';
+          this.cdr.markForCheck();
           return;
         }
+        this.cdr.markForCheck();
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
         this.loading = false;
         this.errorMsg = err?.error?.message || 'No se pudo iniciar sesión. Verifica que el backend esté activo.';
+        this.cdr.markForCheck();
       },
     });
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AdminApiService } from '../../services/admin-api.service';
@@ -93,6 +93,7 @@ import { Cita, Servicio } from '../../models/medisys.model';
 })
 export class CitasComponent implements OnInit {
   private readonly api = inject(AdminApiService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   citas: Cita[] = [];
   estados: Cita['estado'][] = ['Pendiente', 'Confirmada', 'En Atención', 'Completada', 'Cancelada'];
@@ -107,8 +108,14 @@ export class CitasComponent implements OnInit {
 
   cargar(): void {
     this.api.listarCitas(this.filtroBuscar, this.filtroEstado).subscribe({
-      next: (res) => (this.citas = res.data),
-      error: (err) => (this.error = err?.error?.message || 'Error al listar citas.'),
+      next: (res) => {
+        this.citas = res.data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.error = err?.error?.message || 'Error al listar citas.';
+        this.cdr.markForCheck();
+      },
     });
   }
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AdminApiService } from '../../services/admin-api.service';
@@ -153,6 +153,7 @@ import { Servicio } from '../../models/medisys.model';
 export class ServiciosComponent implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly fb = inject(FormBuilder);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   servicios: Servicio[] = [];
   especialidades = [
@@ -192,8 +193,14 @@ export class ServiciosComponent implements OnInit {
 
   cargar(): void {
     this.api.listarServicios(this.filtroBuscar, this.filtroEspecialidad).subscribe({
-      next: (res) => (this.servicios = res.data),
-      error: (err) => (this.error = err?.error?.message || 'Error al cargar servicios.'),
+      next: (res) => {
+        this.servicios = res.data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.error = err?.error?.message || 'Error al cargar servicios.';
+        this.cdr.markForCheck();
+      },
     });
   }
 

@@ -3,7 +3,9 @@
 > **Proyecto Final — Desarrollo de Aplicación Web Full Stack**  
 > **Autor:** Jose Fernando Frias Diaz (`@fernandofriasdiaz0-droid`)  
 > **Repositorio GitHub:** [`https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack`](https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack)  
-> **Backend API en Producción (Render + MongoDB Atlas):** [`https://proyecto-pa4-fullstack.onrender.com/api/health`](https://proyecto-pa4-fullstack.onrender.com/api/health)  
+> **Frontend 1 — Panel Administrativo Angular (Vercel):** [`https://medisys-admin-angular.vercel.app`](https://medisys-admin-angular.vercel.app)  
+> **Frontend 2 — Plataforma de Clientes Next.js (Vercel):** [`https://medisys-clientes-nextjs.vercel.app`](https://medisys-clientes-nextjs.vercel.app)  
+> **Backend API REST (Render + MongoDB Atlas):** [`https://proyecto-pa4-fullstack.onrender.com/api/health`](https://proyecto-pa4-fullstack.onrender.com/api/health)  
 > **Caso Práctico:** Sistema de gestión de citas y servicios médicos (Administración interna + Portal de clientes)
 
 ---

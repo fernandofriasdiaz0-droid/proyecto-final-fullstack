@@ -1,7 +1,7 @@
 # 🩺 Medisys v4.0 — Plataforma Full Stack (Angular + Next.js + Node.js/Express + MongoDB)
 
 > **Proyecto Final — Desarrollo de Aplicación Web Full Stack**  
-> **Autor:** Jose Fernando Frias Diaz (`@fernandofriasdiaz0-droid`) , FRANCO RODRIGO OGANEKU FERNANDEZ (`@Caffecito86`), YANHIRA LIZETH GUTIERREZ PEREZ
+> **Autor:** Jose Fernando Frias Diaz (`@fernandofriasdiaz0-droid`) , FRANCO RODRIGO OGANEKU FERNANDEZ (`@Caffecito86`), YANHIRA LIZETH GUTIERREZ PEREZ (`yanhirapegut`)
 > **Repositorio GitHub:** [`https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack`](https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack)  
 > **Frontend 1 — Panel Administrativo Angular (Vercel):** [`https://medisys-admin-angular.vercel.app`](https://medisys-admin-angular.vercel.app)  
 > **Frontend 2 — Plataforma de Clientes Next.js (Vercel):** [`https://medisys-clientes-nextjs.vercel.app`](https://medisys-clientes-nextjs.vercel.app)  

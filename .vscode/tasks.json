@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Backend Express + MongoDB (:4000)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Panel Admin Angular (:4200)",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/frontend-angular" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Portal Clientes Next.js (:3000)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend-nextjs" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Levantar Proyecto Completo (Backend + Angular + Next.js)",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "1. Backend Express + MongoDB (:4000)",
+        "2. Panel Admin Angular (:4200)",
+        "3. Portal Clientes Next.js (:3000)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

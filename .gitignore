@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+*/node_modules/
+
+# Compilaciones y cachés
+dist/
+*/dist/
+.angular/
+*/.angular/
+.next/
+*/.next/
+out/
+*/out/
+
+# Variables de entorno sensibles (NUNCA subir a GitHub)
+.env
+.env.local
+.env.production
+*/.env
+*/.env.local
+*/.env.production
+
+# Logs y archivos temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

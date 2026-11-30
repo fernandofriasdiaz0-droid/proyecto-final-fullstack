@@ -3,6 +3,7 @@
 > **Proyecto Final — Desarrollo de Aplicación Web Full Stack**  
 > **Autor:** Jose Fernando Frias Diaz (`@fernandofriasdiaz0-droid`)  
 > **Repositorio GitHub:** [`https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack`](https://github.com/fernandofriasdiaz0-droid/proyecto-final-fullstack)  
+> **Backend API en Producción (Render + MongoDB Atlas):** [`https://proyecto-pa4-fullstack.onrender.com/api/health`](https://proyecto-pa4-fullstack.onrender.com/api/health)  
 > **Caso Práctico:** Sistema de gestión de citas y servicios médicos (Administración interna + Portal de clientes)
 
 ---
@@ -104,7 +105,7 @@ npm run dev:nextjs
 2. Haz clic en **New + → Web Service** y selecciona este repositorio de GitHub.
 3. Configura:
    - **Root Directory:** `backend`
-   - **Build Command:** `npm install && npm run build`
+   - **Build Command:** `npm install --include=dev && npm run build`
    - **Start Command:** `npm start`
 4. En **Environment Variables**, agrega:
    - `NODE_ENV` = `production`

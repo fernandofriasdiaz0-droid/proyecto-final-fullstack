@@ -2,6 +2,8 @@
 PROYECTO FINAL FULL STACK: Medisys v4.0
 Angular + React/Next.js + Node.js/Express + MongoDB Atlas + JWT
 Estudiante: Jose Fernando Frias Diaz (@fernandofriasdiaz0-droid)
+Estudiante: Yanhira Lizeth Guitierrez Perez
+Estudiante: Franco Rodrigo Oganeku Fernandez
 ====================================================================
 
 1. Código Fuente (Repositorio GitHub):
